@@ -44,8 +44,8 @@ fn main() -> Result<()> {
         let input = read_to_string(input_filename)?;
 
         let result = match part {
-            1 => solution.part1(&input),
-            2 => solution.part2(&input),
+            1 => solution.part1(input.trim()),
+            2 => solution.part2(input.trim()),
             _ => return Err(Error::new("invalid part number")),
         };
 

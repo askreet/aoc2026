@@ -1,20 +1,14 @@
-use std::fs::read_to_string;
-
 use crate::shared::*;
 
 pub struct Day01;
 
 impl Solution for Day01 {
-    fn part1(&self) -> Result<String> {
-        let input = read_to_string("inputs/day01.txt")?;
-
-        return part1(&input).map(|v| v.to_string());
+    fn part1(&self, input: &str) -> Result<String> {
+        return part1(input).map(|v| v.to_string());
     }
 
-    fn part2(&self) -> Result<String> {
-        let input = read_to_string("inputs/day01.txt")?;
-
-        return part2(&input).map(|v| v.to_string());
+    fn part2(&self, input: &str) -> Result<String> {
+        return part2(input).map(|v| v.to_string());
     }
 }
 

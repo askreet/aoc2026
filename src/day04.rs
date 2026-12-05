@@ -1,19 +1,15 @@
-use std::{cmp::min, fs::read_to_string};
+use std::cmp::min;
 
 use crate::shared::*;
 
 pub struct Day04;
 
 impl Solution for Day04 {
-    fn part1(&self) -> Result<String> {
-        let input = read_to_string("inputs/day04.txt")?;
-
+    fn part1(&self, input: &str) -> Result<String> {
         return Ok(part1(input.trim_end()).to_string());
     }
 
-    fn part2(&self) -> Result<String> {
-        let input = read_to_string("inputs/day04.txt")?;
-
+    fn part2(&self, input: &str) -> Result<String> {
         return Ok(part2(input.trim_end()).to_string());
     }
 }

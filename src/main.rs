@@ -1,7 +1,7 @@
 mod shared;
 
 use shared::*;
-use std::collections::HashMap;
+use std::{collections::HashMap, fs::read_to_string};
 
 mod day01;
 mod day02;
@@ -40,12 +40,13 @@ fn main() -> Result<()> {
     days.insert(12, Box::new(day12::Day12));
 
     if let Some(solution) = days.get(&day) {
-        let result = if part == 1 {
-            solution.part1()
-        } else if part == 2 {
-            solution.part2()
-        } else {
-            return Err(Error::new("invalid part number"));
+        let input_filename = format!("inputs/day{:02}.txt", day);
+        let input = read_to_string(input_filename)?;
+
+        let result = match part {
+            1 => solution.part1(&input),
+            2 => solution.part2(&input),
+            _ => return Err(Error::new("invalid part number")),
         };
 
         match result {
